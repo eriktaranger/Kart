@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8" />
+<title>Side 2 – Fremtidssituasjon (Jåttå / Bryne / Egersund)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body, #map { height: 100%; margin: 0; padding: 0; }
+  .legend {
+    position: absolute; bottom: 20px; left: 20px;
+    background: white; padding: 10px 12px;
+    border: 2px solid #888; border-radius: 6px;
+    font-family: Arial, sans-serif; font-size: 13px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25); z-index: 1000;
+  }
+  .legend .row { display:flex; align-items:center; margin:3px 0; }
+  .legend .sw { display:inline-block; width:14px; height:14px; margin-right:8px; }
+  .title {
+    position: absolute; top: 12px; left: 12px; z-index: 1001;
+    background: white; padding: 6px 12px; border: 2px solid #888;
+    border-radius: 6px; font-family: Arial, sans-serif; font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="title">Side 2 – Fremtidssituasjon (Jåttå / Bryne / Egersund)</div>
+
+<div style="
+    position: absolute; top: 12px; right: 12px; z-index: 1001;
+    background: white; padding: 8px 10px; border: 2px solid #888;
+    border-radius: 6px; font-family: Arial, sans-serif; font-size: 13px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);">
+  <div style="font-weight:bold; margin-bottom:4px;">Vis side</div>
+  <a href="index.html" style="margin-right:8px;">Forside</a>
+  <a href="side1.html" style="margin-right:8px;">1: Nå</a>
+  <a href="side2.html">2: Fremtid</a>
+</div>
+
+<div class="legend">
+  <div style="font-weight:bold; margin-bottom:6px;">Tegnforklaring</div>
+  <div class="row"><span class="sw" style="background:blue; opacity:0.4; border:2px solid blue;"></span>Jåttå – 6,6 km</div><div class="row"><span class="sw" style="background:purple; opacity:0.4; border:2px solid purple;"></span>Bryne – 6,6 km</div><div class="row"><span class="sw" style="background:red; opacity:0.4; border:2px solid red;"></span>Egersund – 6,6 km</div>
+  <div class="row"><span class="sw" style="background:green; opacity:0.5; border:2px solid darkgreen;"></span>Overlappssone</div>
+</div>
+<script>
+  const map = L.map('map').setView([58.69723333333334, 5.7978], 9);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+  L.circle([58.9043, 5.7361], {radius:6600.0, color:'blue', weight:2,fillColor:'blue', fillOpacity:0.15}).addTo(map).bindPopup('Jåttå – 6,6 km');
+L.circle([58.7361, 5.6584], {radius:6600.0, color:'purple', weight:2,fillColor:'purple', fillOpacity:0.15}).addTo(map).bindPopup('Bryne – 6,6 km');
+L.circle([58.4513, 5.9989], {radius:6600.0, color:'red', weight:2,fillColor:'red', fillOpacity:0.15}).addTo(map).bindPopup('Egersund – 6,6 km');
+  
+  L.marker([58.9043, 5.7361]).addTo(map).bindPopup('Jåttå');
+L.marker([58.7361, 5.6584]).addTo(map).bindPopup('Bryne');
+L.marker([58.4513, 5.9989]).addTo(map).bindPopup('Egersund');
+</script>
+</body>
+</html>
