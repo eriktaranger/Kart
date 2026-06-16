@@ -24,6 +24,7 @@ from shapely.ops import transform
 
 STAVANGER = (58.9701, 5.7309)
 SANDNES = (58.8517, 5.7386)
+BRYNE = (58.7361, 5.6584)
 RADIUS_M = 6600
 
 
@@ -67,8 +68,11 @@ def polygon_to_latlon_coords(poly):
 
 
 def main():
-    center = ((STAVANGER[0] + SANDNES[0]) / 2.0, (STAVANGER[1] + SANDNES[1]) / 2.0)
-    fmap = folium.Map(location=center, zoom_start=11, tiles="OpenStreetMap")
+    center = (
+        (STAVANGER[0] + SANDNES[0] + BRYNE[0]) / 3.0,
+        (STAVANGER[1] + SANDNES[1] + BRYNE[1]) / 3.0,
+    )
+    fmap = folium.Map(location=center, zoom_start=10, tiles="OpenStreetMap")
 
     folium.Circle(
         location=STAVANGER,
@@ -104,6 +108,24 @@ def main():
         popup=folium.Popup("Vågen i Sandnes", max_width=250),
         tooltip="Sandnes - Vågen",
         icon=folium.Icon(color="orange", icon="info-sign"),
+    ).add_to(fmap)
+
+    folium.Circle(
+        location=BRYNE,
+        radius=RADIUS_M,
+        color="purple",
+        weight=2,
+        fill=True,
+        fill_color="purple",
+        fill_opacity=0.15,
+        popup="Bryne sentrum - 6,6 km",
+    ).add_to(fmap)
+
+    folium.Marker(
+        location=BRYNE,
+        popup=folium.Popup("Bryne sentrum", max_width=250),
+        tooltip="Bryne",
+        icon=folium.Icon(color="purple", icon="info-sign"),
     ).add_to(fmap)
 
     overlap_poly = build_overlap_polygon()
@@ -160,6 +182,12 @@ def main():
                      background:green; opacity:0.5;
                      border:2px solid darkgreen; margin-right:8px;"></span>
         Overlappssone (Hillevåg / Jåttå / Forus)
+      </div>
+      <div style="display:flex; align-items:center; margin: 3px 0;">
+        <span style="display:inline-block; width:14px; height:14px;
+                     background:purple; opacity:0.6;
+                     border:2px solid #6a006a; margin-right:8px;"></span>
+        Bryne - 6,6 km fra sentrum
       </div>
     </div>
     """
